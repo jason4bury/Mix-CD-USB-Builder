@@ -1,0 +1,22 @@
+{
+  "AppName": "Mix CD & USB Builder",
+  "Slug": "Mix-CD-USB-Builder",
+  "EntryScript": "src\\Mix-CD-USB-Builder.ps1",
+  "Icon": "assets\\Mix-CD-USB-Builder.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for putting songs in order, numbering them and copying them to a USB stick or folder",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Mix-CD-USB-Builder.ps1": "src\\Mix-CD-USB-Builder.ps1",
+      "New-MixCDUSBBuilderShortcut.ps1": "src\\New-MixCDUSBBuilderShortcut.ps1",
+      "Mix CD & USB Builder.cmd": "release\\Mix CD & USB Builder.cmd",
+      "assets\\Mix-CD-USB-Builder.ico": "assets\\Mix-CD-USB-Builder.ico",
+      "assets\\Mix-CD-USB-Builder.png": "assets\\Mix-CD-USB-Builder.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-MixCDUSBBuilderShortcut.ps1"
+  }
+}
