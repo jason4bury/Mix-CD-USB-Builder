@@ -34,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Mix CD & USB Builder v<version>".
 $script:AppName     = 'Mix CD & USB Builder'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for putting songs in order, numbering them and copying them to a USB stick or folder'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Mix-CD-USB-Builder'
@@ -1399,7 +1399,7 @@ The line under the bar always says whether the mix would fit on an 80-minute aud
 COPY TO
 Copy to lists the USB sticks and USB drives plugged in, with their free space; the list updates by itself when you plug one in or take one out. Choose A folder... to copy to any folder instead (Windows' own folder picker); the folder is remembered.
 Put the mix in its own folder: the songs go in a folder named after the mix (such as F:\Road Trip). Leave it off to put them straight on the stick or in the folder.
-Add a playlist: writes "<mix name>.m3u8" beside the songs, listing them in order, for players that use playlists.
+Add a playlist (.m3u8): writes "<mix name>.m3u8" beside the songs, listing them in order, for players that use playlists.
 Click Copy to start. The songs are copied one at a time, in order, with a progress bar; Cancel stops after the song being copied, and never leaves half a song behind.
 It asks before it changes anything that's already there:
 - If files with the same names are already there, you choose Replace them, Skip them (keep the ones there) or Cancel.
@@ -1419,6 +1419,7 @@ PLAY
 Play (in either list) plays the chosen song here in the app so you can check it; click it again to stop. Nothing plays unless you click it. A song this app can't play opens in your usual music player instead.
 
 SAVE, OPEN AND IMPORT
+The Mix file button has Save mix (Ctrl+S), Open mix (Ctrl+O) and Import playlist (add to the end).
 Save mix... saves the mix as a mix file (.json) or as a playlist (.m3u8) that other programs can open. Open mix... opens a saved mix or playlist in place of the one you have. Import playlist... adds the songs from a playlist (.m3u, .m3u8, .pls or .wpl, such as one from Windows Media Player or Winamp) to the end of your mix. Songs whose files can't be found are shown with "File not found"; they're left out when copying.
 
 KEYBOARD

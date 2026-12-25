@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.01] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Add a playlist (.m3u8), the Mix file button, Save mix (Ctrl+S), Open mix (Ctrl+O) and Import playlist (add to the end).
+
 ## [1.00] - 2026-12-24
 First release.
 
