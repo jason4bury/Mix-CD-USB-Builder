@@ -34,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Mix CD & USB Builder v<version>".
 $script:AppName     = 'Mix CD & USB Builder'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for putting songs in order, numbering them and copying them to a USB stick or folder'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Mix-CD-USB-Builder'
@@ -551,12 +551,12 @@ namespace MixCd {
         public static Track Read(FileInfo fi) {
             Track t = new Track();
             t.Path = fi.FullName; t.Size = fi.Length; t.Ticks = fi.LastWriteTimeUtc.Ticks;
-            try { ReadShell(t); } catch (Exception) { }
+            try { ReadShell(t); } catch (Exception) { /* deliberate: no shell details, so the readers below and the file name fill in */ }
             if (fi.Extension.Equals(".ogg", StringComparison.OrdinalIgnoreCase) && (t.Title.Length == 0 || t.Seconds <= 0)) {
-                try { ReadOgg(t); } catch (Exception) { }
+                try { ReadOgg(t); } catch (Exception) { /* deliberate: not a readable Ogg file; the file name fills in */ }
             }
             if (fi.Extension.Equals(".wav", StringComparison.OrdinalIgnoreCase) && (t.Title.Length == 0 || t.Artist.Length == 0)) {
-                try { ReadWavInfo(t); } catch (Exception) { }
+                try { ReadWavInfo(t); } catch (Exception) { /* deliberate: no WAV INFO tags; the file name fills in */ }
             }
             t.FromTags = t.Title.Length > 0;
             t.Work();
@@ -730,7 +730,7 @@ namespace MixCd {
                     t.Artist = f[4]; t.Title = f[5]; t.Album = f[6]; t.FromTags = f[7] == "1";
                     t.Work();
                     d[t.Path] = t;
-                } catch (Exception) { }
+                } catch (Exception) { /* deliberate: a damaged cache line is skipped and that file is read again */ }
             }
             return d;
         }
@@ -804,7 +804,7 @@ namespace MixCd {
                     FileInfo fi = files[i];
                     Track t;
                     if (old.TryGetValue(fi.FullName, out t) && t.Size == fi.Length && t.Ticks == fi.LastWriteTimeUtc.Ticks) { t.Path = fi.FullName; got[i] = t; }
-                    else { try { got[i] = Tags.Read(fi); } catch (Exception) { } Interlocked.Increment(ref fresh); Fresh = fresh; }
+                    else { try { got[i] = Tags.Read(fi); } catch (Exception) { /* deliberate: a file that cannot be read is left out of the list */ } Interlocked.Increment(ref fresh); Fresh = fresh; }
                     Done = Interlocked.Increment(ref done);
                 });
                 if (Cancel) return;
@@ -861,13 +861,13 @@ namespace MixCd {
         public void Start() {
             Started = DateTime.Now;
             TotalBytes = 0;
-            for (int i = 0; i < Sources.Count; i++) if (!Skip[i]) { try { TotalBytes += new FileInfo(Sources[i]).Length; } catch (Exception) { } }
+            for (int i = 0; i < Sources.Count; i++) if (!Skip[i]) { try { TotalBytes += new FileInfo(Sources[i]).Length; } catch (Exception) { /* best effort: a file that has gone counts as 0 bytes in the total */ } }
             Thread t = new Thread(Run);
             t.IsBackground = true;
             t.Start();
         }
 
-        static void TryDelete(string p) { try { if (File.Exists(p)) File.Delete(p); } catch (Exception) { } }
+        static void TryDelete(string p) { try { if (File.Exists(p)) File.Delete(p); } catch (Exception) { /* best effort: the part file may already be gone */ } }
 
         /// <summary>Runs the copy on this thread (Start runs it in the background).</summary>
         public void Run() {
@@ -892,7 +892,7 @@ namespace MixCd {
                         if (Cancel) { TryDelete(part); break; }
                         if (File.Exists(dst)) { File.SetAttributes(dst, FileAttributes.Normal); File.Delete(dst); }   // only when Replace was chosen
                         File.Move(part, dst);
-                        try { File.SetLastWriteTimeUtc(dst, File.GetLastWriteTimeUtc(src)); } catch (Exception) { }
+                        try { File.SetLastWriteTimeUtc(dst, File.GetLastWriteTimeUtc(src)); } catch (Exception) { /* best effort: the copy is fine, only its date is left as now */ }
                         Copied++;
                     } catch (Exception e) {
                         TryDelete(part);
@@ -991,7 +991,7 @@ function Test-DarkLook {
         'Light' { return $false }
         default {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # deliberate: the Windows light/dark setting cannot be read, so the light look
         }
     }
 }
@@ -1590,7 +1590,7 @@ function Get-CopyDrives {
 }
 
 function Get-DriveSignature {
-    $s = foreach ($d in [IO.DriveInfo]::GetDrives()) { try { "$($d.Name)$($d.IsReady)" } catch { $d.Name } }
+    $s = foreach ($d in [IO.DriveInfo]::GetDrives()) { try { "$($d.Name)$($d.IsReady)" } catch { $d.Name } }  # deliberate: a drive that cannot be asked is noted by its letter only
     return ($s -join '|')
 }
 
@@ -1658,7 +1658,7 @@ function Get-FreeSpace([string]$Path) {
         $t = Get-Target
         if ($t -and $t.Drive -and $t.Drive.Fake) { return [long]$t.Drive.Free }
         return [long](New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($Path))).AvailableFreeSpace
-    } catch { return -1 }
+    } catch { return -1 }  # deliberate: -1 makes the caller say it cannot read the free space
 }
 
 function Update-Fill {
