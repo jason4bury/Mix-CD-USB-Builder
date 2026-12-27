@@ -34,7 +34,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Mix CD & USB Builder v<version>".
 $script:AppName     = 'Mix CD & USB Builder'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for putting songs in order, numbering them and copying them to a USB stick or folder'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Mix-CD-USB-Builder'
@@ -1372,99 +1372,161 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
-Mix CD & USB Builder makes a mix: you pick songs from your music, put them in the order you want, and it copies them to a USB stick (pen drive) or a folder with a number in front of each name: "01 - Artist - Title.mp3", "02 - ...". Car stereos, TVs and most players play the files on a stick in name order, so the numbers make them play in your order. Your music files are only read, never changed, moved or deleted.
-
-GETTING STARTED
+=== Getting started
+## What it does
+Mix CD & USB Builder makes a mix: you pick songs from your music, put them in the order you want, and it copies them to a USB stick (pen drive) or a folder with a number in front of each name: "01 - Artist - Title.mp3", "02 - ...".
+Car stereos, TVs and most players play the files on a stick in name order, so the numbers make them play in your order. Your music files are only read, never changed, moved or deleted.
+## First time
 1. Click Music folders... and add the folders your music is in (Add folder... opens Windows' own folder picker). Remove folder takes one off the list; nothing on your PC is touched.
 2. Click Scan my music. It reads every MP3, M4A, FLAC, WMA, WAV and OGG file in those folders and the folders inside them. A big collection takes a while the first time; Cancel stops it. Later scans only read new and changed files.
 3. Pick songs on the left and add them to your mix on the right.
 4. Plug in a USB stick, choose it in Copy to, and click Copy.
 
-YOUR MUSIC (THE LEFT SIDE)
-Every song found, by artist. It shows the title and artist from the song's tags; songs with no tags use the file name ("Artist - Title.mp3"). Type in the search box to find songs by title, artist, album or file name (every word must match); Clear (or Esc) empties it. Click a column heading to sort.
-Pick one song, or several with Ctrl or Shift, then click Add to mix (or press Enter, or double-click a song). You can also drag songs across to the mix. A tick in the In mix column shows the songs already in your mix.
-
-YOUR MIX (THE RIGHT SIDE)
+=== Making a mix
+## Your music (the left side)
+Every song found, by artist. It shows the title and artist from the song's tags; songs with no tags use the file name ("Artist - Title.mp3").
+- Type in the search box to find songs by title, artist, album or file name (every word must match); Clear (or Esc) empties it. Click a column heading to sort.
+- Pick one song, or several with Ctrl or Shift, then click Add to mix (or press Enter, or double-click a song). You can also drag songs across to the mix.
+- A tick in the In mix column shows the songs already in your mix.
+## Your mix (the right side)
 Your songs in the order they'll be copied, each with its number and length. Point at a song to see the name it will be copied as.
-Up and Down (or Ctrl+Up and Ctrl+Down) move the chosen songs; you can also drag a song to a new place. Remove (or Delete) takes songs out of the mix; Clear mix empties it. Shuffle puts the mix in a random order. Undo (Ctrl+Z) puts back the mix as it was before the last Shuffle, Remove, Clear mix, Open or Import.
-Drag music files or folders from File Explorer onto the mix to add them, even if they aren't in your music folders. Drag a playlist file on to bring its songs in.
-Give the mix a name in the box at the top: it names the mix's folder and its playlist.
+- Up and Down (or Ctrl+Up and Ctrl+Down) move the chosen songs; you can also drag a song to a new place.
+- Remove (or Delete) takes songs out of the mix; Clear mix empties it.
+- Shuffle puts the mix in a random order.
+- Undo (Ctrl+Z) puts back the mix as it was before the last Shuffle, Remove, Clear mix, Open or Import.
+- Drag music files or folders from File Explorer onto the mix to add them, even if they aren't in your music folders. Drag a playlist file on to bring its songs in.
+- Give the mix a name in the box at the top: it names the mix's folder and its playlist.
 Your mix is kept when you close the app, so it's there next time.
-
-HOW BIG IS IT?
-The bar under the mix follows Copy to. With a USB stick chosen it shows how much of the stick's free space the mix needs, such as "1.2 GB of 14.2 GB free on MUSIC STICK (F:)"; if it won't fit it turns red and says how much too big it is. With a folder chosen it shows the free space on that folder's drive. With nothing chosen yet it shows the mix against an 80-minute audio CD.
+## How big is it?
+The bar under the mix follows Copy to.
+- With a USB stick chosen it shows how much of the stick's free space the mix needs, such as "1.2 GB of 14.2 GB free on MUSIC STICK (F:)"; if it won't fit it turns red and says how much too big it is.
+- With a folder chosen it shows the free space on that folder's drive.
+- With nothing chosen yet it shows the mix against an 80-minute audio CD.
 The line under the bar always says whether the mix would fit on an 80-minute audio CD (by time) and on a 700 MB MP3 CD (by size), for when you burn a disc with another program.
+## Play
+Play (in either list) plays the chosen song here in the app so you can check it; click it again to stop. Nothing plays unless you click it. A song this app can't play opens in your usual music player instead.
 
-COPY TO
+=== Copying
+## Copy to
 Copy to lists the USB sticks and USB drives plugged in, with their free space; the list updates by itself when you plug one in or take one out. Choose A folder... to copy to any folder instead (Windows' own folder picker); the folder is remembered.
-Put the mix in its own folder: the songs go in a folder named after the mix (such as F:\Road Trip). Leave it off to put them straight on the stick or in the folder.
-Add a playlist (.m3u8): writes "<mix name>.m3u8" beside the songs, listing them in order, for players that use playlists.
+- Put the mix in its own folder: the songs go in a folder named after the mix (such as F:\Road Trip). Leave it off to put them straight on the stick or in the folder.
+- Add a playlist (.m3u8): writes "<mix name>.m3u8" beside the songs, listing them in order, for players that use playlists.
+## Copying
 Click Copy to start. The songs are copied one at a time, in order, with a progress bar; Cancel stops after the song being copied, and never leaves half a song behind.
+## It asks first
 It asks before it changes anything that's already there:
 - If files with the same names are already there, you choose Replace them, Skip them (keep the ones there) or Cancel.
 - If the folder already has other music files (an older mix, say), it says so, as they'd play too; they're never deleted.
 - If there isn't enough free space, nothing is copied.
 - Songs whose files can't be found any more are left out, if you say so.
 When it's done, Open folder shows the copied songs, and Eject safely removes the stick so you can take it out.
-
-COPY NAMES
+## Copy names
 Settings has three ways of naming the copies:
 - 01 - Artist - Title.mp3 (the usual way)
 - 01 - Title.mp3
 - 01 - the song's own file name (an old track number at its start is left off)
 The numbers have two digits for up to 99 songs and three digits from 100 songs, so they always sort in the right order. Characters a file name can't have (such as : ? " / \ * < > |) are replaced or left out.
+## Tips
+- Most car stereos want a stick formatted as FAT32 and some only read MP3 (or MP3 and WMA).
+- A few play files in the order they were copied rather than by name: this app copies them in order, so they play right either way.
+- Phones and players that show up as a device rather than a drive letter aren't in the Copy to list: copy to a folder on your PC, then copy that folder across.
 
-PLAY
-Play (in either list) plays the chosen song here in the app so you can check it; click it again to stop. Nothing plays unless you click it. A song this app can't play opens in your usual music player instead.
-
-SAVE, OPEN AND IMPORT
+=== More
+## Save, open and import
 The Mix file button has Save mix (Ctrl+S), Open mix (Ctrl+O) and Import playlist (add to the end).
-Save mix... saves the mix as a mix file (.json) or as a playlist (.m3u8) that other programs can open. Open mix... opens a saved mix or playlist in place of the one you have. Import playlist... adds the songs from a playlist (.m3u, .m3u8, .pls or .wpl, such as one from Windows Media Player or Winamp) to the end of your mix. Songs whose files can't be found are shown with "File not found"; they're left out when copying.
-
-KEYBOARD
-F1: this Help. Ctrl+F: the search box. Esc in a box: clear it. Enter on the left: add to the mix. Delete in the mix: remove. Ctrl+Up / Ctrl+Down: move. Ctrl+Z: undo. Ctrl+S: save the mix. Ctrl+O: open a mix.
-
-SETTINGS
-Settings has the look (Light, Dark or the same as Windows, used from the next start), the copy names, and Forget what was read (the next scan reads every file again). Settings stays open after Save; Close shuts it.
-
-TIPS
-Most car stereos want a stick formatted as FAT32 and some only read MP3 (or MP3 and WMA). A few play files in the order they were copied rather than by name: this app copies them in order, so they play right either way.
-Phones and players that show up as a device rather than a drive letter aren't in the Copy to list: copy to a folder on your PC, then copy that folder across.
-
-WHERE THINGS ARE KEPT
+- Save mix... saves the mix as a mix file (.json) or as a playlist (.m3u8) that other programs can open.
+- Open mix... opens a saved mix or playlist in place of the one you have.
+- Import playlist... adds the songs from a playlist (.m3u, .m3u8, .pls or .wpl, such as one from Windows Media Player or Winamp) to the end of your mix.
+Songs whose files can't be found are shown with "File not found"; they're left out when copying.
+## Keyboard
+- F1: this Help.
+- Ctrl+F: the search box. Esc in a box: clear it.
+- Enter on the left: add to the mix. Delete in the mix: remove.
+- Ctrl+Up / Ctrl+Down: move. Ctrl+Z: undo.
+- Ctrl+S: save the mix. Ctrl+O: open a mix.
+## Settings
+- The look (Light, Dark or the same as Windows, used from the next start).
+- The copy names.
+- Forget what was read (the next scan reads every file again).
+- Settings stays open after Save; Close shuts it.
+## Where things are kept
 Your settings (music folders, copy names, where you copied to, window size and place) and the mix you're working on are kept in %APPDATA%\Mix CD & USB Builder (settings.json and current-mix.json). What was read from your music is kept in %LOCALAPPDATA%\Mix CD & USB Builder (music-cache.txt): it's only a cache, made again if you delete it. About shows the full paths.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="960" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $hostPanel = $w.FindName('HelpHost')
-    $tb = $null
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        $isHead = $line -cmatch '^[A-Z][A-Z0-9 ,:?&()'']+$'
-        if ($isHead -or -not $tb) {
-            $tb = New-Object Windows.Controls.TextBlock
-            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 21; $tb.Margin = '0,0,0,8'
-            [void]$hostPanel.Children.Add($tb)
-        } elseif ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($isHead) { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
